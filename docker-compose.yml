@@ -1,0 +1,17 @@
+# docker compose up -> annotate-db (PostgreSQL) + server on :8200. Points at an OpenDriveDB API (ODA_DB_API_URL).
+services:
+  annotate-db:
+    image: postgres:16
+    environment: {POSTGRES_USER: oda, POSTGRES_PASSWORD: "${ODA_PG_PASSWORD:-oda-dev-only}", POSTGRES_DB: opendriveannotate}
+    volumes: [annotatedb:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U oda"], interval: 5s, retries: 10}
+  server:
+    build: ./server
+    depends_on: {annotate-db: {condition: service_healthy}}
+    env_file: [server/.env]
+    environment:
+      ODA_DATABASE_URL: postgresql+psycopg://oda:${ODA_PG_PASSWORD:-oda-dev-only}@annotate-db/opendriveannotate
+      ODA_DB_API_URL: ${ODA_DB_API_URL:-http://host.docker.internal:8100}
+    ports: ["127.0.0.1:8200:8200"]
+volumes:
+  annotatedb:
