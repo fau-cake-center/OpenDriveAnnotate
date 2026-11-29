@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenDriveAnnotate — User Guide</title>
+<style>
+  @page { size: Letter; margin: 18mm 16mm 18mm 16mm; }
+  :root { --ink: #1b1f24; --muted: #57606a; --line: #d0d7de; --accent: #1f6feb; --soft: #f3f6fa; --warn: #9a6700; --warnbg: #fff8e1; --bad: #cf222e; --badbg: #ffebe9; }
+  * { box-sizing: border-box; }
+  html { font: 10.5pt/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; color: var(--ink); }
+  body { margin: 0; }
+  h1, h2, h3, h4 { line-height: 1.25; margin: 1.2em 0 .45em; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 16pt; border-bottom: 2px solid var(--accent); padding-bottom: 4px; break-before: page; }
+  h3 { font-size: 12.5pt; }
+  h4 { font-size: 11pt; margin-top: 1em; }
+  p, li { orphans: 3; widows: 3; }
+  a { color: var(--accent); text-decoration: none; }
+  code, kbd, .mono { font-family: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace; font-size: .92em; }
+  code { background: var(--soft); padding: 1px 4px; border-radius: 3px; }
+  pre { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: 9pt; white-space: pre-wrap; break-inside: avoid; }
+  kbd { display: inline-block; min-width: 1.6em; text-align: center; padding: 0 5px; border: 1px solid #b6bec8; border-bottom-width: 2px; border-radius: 4px; background: #fff; font-size: .88em; }
+  figure { margin: 10px 0 16px; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 6px; display: block; }
+  figure.narrow img { width: 55%; margin: 0 auto; }
+  figure.half img { width: 72%; margin: 0 auto; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 5px; text-align: center; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 14px; font-size: 9.5pt; break-inside: auto; }
+  th, td { border: 1px solid var(--line); padding: 4px 7px; vertical-align: top; text-align: left; }
+  th { background: var(--soft); }
+  tr { break-inside: avoid; }
+  .note, .warn, .danger { border-left: 4px solid var(--accent); background: #eef5ff; padding: 7px 11px; border-radius: 4px; margin: 10px 0; break-inside: avoid; }
+  .warn { border-color: var(--warn); background: var(--warnbg); }
+  .danger { border-color: var(--bad); background: var(--badbg); }
+  .note b:first-child, .warn b:first-child, .danger b:first-child { display: block; margin-bottom: 2px; }
+  ol.steps > li { margin-bottom: 4px; }
+  .cover { height: 230mm; display: flex; flex-direction: column; justify-content: center; }
+  .cover .kicker { color: var(--accent); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 10pt; }
+  .cover h1 { font-size: 34pt; margin: 6px 0 4px; }
+  .cover .sub { font-size: 14pt; color: var(--muted); margin: 0 0 22px; }
+  .cover img { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+  .cover .meta { margin-top: 16px; font-size: 9.5pt; color: var(--muted); }
+  .toc { columns: 2; column-gap: 28px; font-size: 10pt; }
+  .toc ol { margin: 0; padding-left: 18px; }
+  .toc li { break-inside: avoid; }
+  .roles td:first-child { white-space: nowrap; font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .pill { display: inline-block; padding: 0 7px; border-radius: 9px; font-size: 8.5pt; border: 1px solid var(--line); background: var(--soft); }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<section class="cover">
+  <div class="kicker">FAU CAKE · Developing Open-Source Driving Video Datasets</div>
+  <h1>OpenDriveAnnotate</h1>
+  <p class="sub">User guide for annotators, reviewers and project administrators</p>
+  <img src="img/10-workspace.jpg" alt="The annotation workspace">
+  <p class="meta">Version 0.1 · All screenshots were taken on the <b>synthetic demo dataset</b> (test patterns, invented IDs).
+  No real recordings, participants or locations appear in this document.</p>
+</section>
+
+<!-- ============================== CONTENTS ============================== -->
+<h2 style="break-before: page">Contents</h2>
+<div class="toc">
+<ol>
+  <li><a href="#about">What OpenDriveAnnotate is</a></li>
+  <li><a href="#security">Data protection rules (read first)</a></li>
+  <li><a href="#signin">Signing in and finding your way</a></li>
+  <li><a href="#roles">Roles and what each can do</a></li>
+  <li><a href="#admin">Administrators: setting up a project</a>
+    <ol><li>Create a project</li><li>Add team members</li><li>Create tasks from recordings</li><li>Label schema</li><li>Project settings and blind mode</li></ol></li>
+  <li><a href="#annotate">Annotators: labelling a recording</a>
+    <ol><li>Your task list</li><li>The workspace</li><li>Playing video</li><li>Events, segments and clip flags</li><li>Editing, certainty and history</li><li>Trip context</li><li>Comments and guidelines</li><li>Saving, offline work and undo</li><li>Submitting</li></ol></li>
+  <li><a href="#review">Reviewers: checking and accepting work</a></li>
+  <li><a href="#live">Live review sessions</a></li>
+  <li><a href="#quality">Progress, agreement and export</a></li>
+  <li><a href="#keys">Keyboard shortcuts</a></li>
+  <li><a href="#trouble">Troubleshooting</a></li>
+  <li><a href="#it">Appendix: installation and secure operation</a></li>
+</ol>
+</div>
+
+<!-- ============================== 1 ABOUT ============================== -->
+<h2 id="about">1. What OpenDriveAnnotate is</h2>
+<p>OpenDriveAnnotate is a web application for labelling naturalistic driving video as a team. Every recording
+has two synchronised cameras — a <b>road-facing</b> camera and a <b>driver-facing</b> camera — and, where available,
+a trip-level telemetry summary (distance, duration, start/end point, engine and motion statistics).</p>
+<p>The application never reads the raw dataset directly. It asks <b>OpenDriveDB</b> (the companion project) for
+recordings, clips, telemetry summaries and short-lived video links. The status dot
+<span class="pill">● OpenDriveDB connected</span> at the top right tells you whether that link is working.</p>
+
+<h3>Key ideas</h3>
+<table>
+  <tr><th style="width:24%">Term</th><th>Meaning</th></tr>
+  <tr><td>Recording</td><td>One trip (or one video-only session). It usually contains several short <b>clips</b> (about 1.5 min each) with gaps between them, because the cameras record in pieces.</td></tr>
+  <tr><td>Task</td><td>One recording assigned to one person in one project. Tasks move through <i>To do → In progress → Submitted → Accepted / Rejected</i>.</td></tr>
+  <tr><td>Event</td><td>Something that happens at an instant (a stop sign, a hard brake, a glance away).</td></tr>
+  <tr><td>Segment</td><td>Something that lasts for a period (highway driving, a passenger present, rain).</td></tr>
+  <tr><td>Clip flag</td><td>A data-quality problem with the current clip (camera blocked, cameras swapped, wrong clock).</td></tr>
+  <tr><td>Label schema</td><td>The list of events, segments and flags, with hotkeys and attributes, that a project uses. Schemas are versioned.</td></tr>
+  <tr><td>Case A–D</td><td>How complete the data is: A = video + trip + location + engine data; B/C = trip with part of the telemetry missing; D = video only, no matching trip.</td></tr>
+  <tr><td>Overlap task</td><td>A second copy of a task given to a different annotator, used to measure agreement.</td></tr>
+</table>
+
+<!-- ============================== 2 SECURITY ============================== -->
+<h2 id="security">2. Data protection rules (read first)</h2>
+<div class="danger"><b>The driver camera shows identifiable people, and trip end points can reveal where they live.</b>
+Treat everything you see in OpenDriveAnnotate as confidential research data, under the study's IRB protocol.</div>
+<ol>
+  <li><b>Never take screenshots, screen recordings or photos of real footage</b>, and never copy video files out of the application.
+      If you need to show a problem, leave a comment at that moment in the recording instead.</li>
+  <li><b>Never share your account.</b> Each person has their own login; all changes are recorded under your name.</li>
+  <li><b>Use a strong password</b> (at least 12 characters, not used anywhere else). Ask an administrator to reset it if you think it has leaked.</li>
+  <li><b>Sign out</b> when you leave a shared computer. Sessions also expire automatically.</li>
+  <li><b>Do not write identifying details</b> (names, addresses, licence plates, faces described in detail) in comments, notes or chat.</li>
+  <li><b>Blind mode</b> hides participant and device IDs from annotators. Do not try to work out who a participant is.</li>
+  <li>Video links are <b>signed and expire</b> after a short time. They do not work outside your session and must not be shared.</li>
+  <li>Report anything that looks wrong (e.g. a recording that seems to be of someone who is not a participant) with the
+      <i>Non-participant driving</i> label or a comment — not by email with a screenshot.</li>
+</ol>
+
+<!-- ============================== 3 SIGN IN ============================== -->
+<h2 id="signin">3. Signing in and finding your way</h2>
+<p>Open the address your administrator gave you (for a single-computer setup this is <code>http://127.0.0.1:8200</code>).
+Enter your user name and password and press <b>Sign in</b>.</p>
+<figure class="half"><img src="img/01-login.jpg" alt="Sign-in page"><figcaption>Figure 1 — Sign-in page.</figcaption></figure>
+<p>After signing in you see the <b>Projects</b> page with every project you are a member of. The top bar is the same on every page:</p>
+<ul>
+  <li><b>Breadcrumbs</b> (Projects / project / task) — click to go back up.</li>
+  <li><b>OpenDriveDB connected</b> — green when recordings and video can be loaded.</li>
+  <li><b>☀ / ☾</b> — switch between dark and light theme.</li>
+  <li>Your name and <b>role badge</b>, and <b>Sign out</b>.</li>
+</ul>
+<figure><img src="img/02-projects-empty.jpg" alt="Projects page"><figcaption>Figure 2 — The Projects page (administrator view, before the first project exists).</figcaption></figure>
+
+<!-- ============================== 4 ROLES ============================== -->
+<h2 id="roles">4. Roles and what each can do</h2>
+<table class="roles">
+  <tr><th>Role</th><th>Can do</th><th>Cannot do</th></tr>
+  <tr><td>Annotator</td><td>Work on tasks assigned to them; add, edit and delete their own labels; comment; join live sessions; submit for review; see project progress.</td><td>See participant/device IDs in blind projects; change other people's tasks; review; export.</td></tr>
+  <tr><td>Reviewer</td><td>Everything an annotator can, plus open any task in the project, accept or reject submitted work, browse recordings, see agreement and export.</td><td>Create projects, users or tasks; change project settings.</td></tr>
+  <tr><td>Admin</td><td>Everything, including creating projects, users and tasks, editing the label schema and settings, reassigning tasks and disabling accounts.</td><td>Hard-delete labels or their history (nobody can; this is deliberate).</td></tr>
+</table>
+<div class="note"><b>Why labels are never really deleted</b>Labels are research data. "Delete" hides a label and records who did it and when.
+Every change is kept in the label's history, so a reviewer can always see how a decision was reached and a deleted label can be restored.</div>
+
+<!-- ============================== 5 ADMIN ============================== -->
+<h2 id="admin">5. Administrators: setting up a project</h2>
+
+<h3>5.1 Create a project</h3>
+<ol class="steps">
+  <li>On the Projects page press <b>+ New project</b>.</li>
+  <li>Give it a clear <b>name</b> and write the <b>guidelines</b> annotators should follow (what to mark, when to use <i>unsure</i>).
+      Guidelines appear inside every task under the <b>Guide</b> tab.</li>
+  <li>Tick the <b>members</b> who will work on it.</li>
+  <li>Leave <b>Blind mode</b> on unless your protocol says annotators may see participant IDs.</li>
+  <li>Press <b>Create project</b>. It starts with the default label schema for this dataset; you can change it later.</li>
+</ol>
+<figure><img src="img/03-new-project.jpg" alt="New project dialog"><figcaption>Figure 3 — Creating a project: name, guidelines and members.</figcaption></figure>
+
+<h3>5.2 Add team members</h3>
+<p>Open the project's <b>Users</b> tab. Under <b>Add team member</b> enter a user name, display name, role and an initial password
+(at least 8 characters; ask people to change it). Existing users can be given a new role, have their password reset, or be <b>disabled</b>
+when they leave — their past work is kept, their access is not.</p>
+<figure><img src="img/07-users.jpg" alt="Users tab"><figcaption>Figure 4 — The Users tab.</figcaption></figure>
+<div class="warn"><b>Passwords</b>Never send passwords in the same message as the address of the application, and never put them in a shared document or in Git.
+Hand them over in person or through your institution's password manager.</div>
+
+<h3>5.3 Create tasks from recordings</h3>
+<p>The <b>Recordings</b> tab lists what OpenDriveDB has, with filters for case (A–D), kind (trip or video-only session),
+engine-data availability, date and participant. Each row shows the number of clips, how much video there is, trip duration and distance,
+and whether location (GPS), engine (OBD) and motion (IMU) summaries exist. <b>"none"</b> and <b>"no telemetry"</b> mean the data is
+missing — never zero.</p>
+<ol class="steps">
+  <li>Filter the list, then tick the recordings you want (the header checkbox selects all on the page).</li>
+  <li>Choose the <b>assignees</b>. Recordings are shared out round-robin.</li>
+  <li>Set <b>Overlap for agreement</b>: the share of recordings that also go to a second annotator (10–20 % is typical; 100 % for a calibration round).</li>
+  <li>Optionally set a <b>priority</b> (higher numbers come first in "Start next task").</li>
+  <li>Press <b>Create tasks</b>. Recordings already in the project are skipped, so you cannot create duplicates by accident.</li>
+</ol>
+<figure><img src="img/04-recordings.jpg" alt="Recordings tab"><figcaption>Figure 5 — Selecting recordings, assignees and overlap. The participant column is visible to administrators only.</figcaption></figure>
+<p>The <b>Tasks</b> tab then lists every task with its status, assignee, label count, time spent and an <span class="pill">2nd</span> marker on overlap copies.
+Administrators can tick tasks and reassign them in bulk.</p>
+<figure><img src="img/08-tasks-admin.jpg" alt="Tasks tab, admin"><figcaption>Figure 6 — The Tasks tab as seen by an administrator.</figcaption></figure>
+
+<h3>5.4 Label schema</h3>
+<p>The <b>Label schema</b> tab shows the events, segments and clip flags of the project, with their camera, hotkey, colour and attributes.
+Administrators can edit it; saving creates a <b>new schema version</b>. Tasks started under an older version keep it until they are upgraded,
+so a schema change never silently alters work already done.</p>
+<figure><img src="img/05-schema.jpg" alt="Label schema tab"><figcaption>Figure 7 — The default label schema.</figcaption></figure>
+<p>The default schema was designed around this dataset:</p>
+<table>
+  <tr><th style="width:18%">Group</th><th>Labels (hotkey)</th></tr>
+  <tr><td>Road events</td><td>Stop sign (S, with compliance), Traffic light (T, with phase and action), Hard brake (B), Lane change (D), Turn (U), Near miss / conflict (X), Pedestrian / cyclist nearby (P)</td></tr>
+  <tr><td>Driver events</td><td>Phone use (F), Long glance away &gt;2 s (G), Drowsiness sign (Z), Eating / drinking (E), Adjusting controls (A)</td></tr>
+  <tr><td>Segments</td><td>Highway (1), Arterial (2), Residential (3), Parking lot (4), Night (5), Rain (6), Sun glare (7), Stop-and-go (8), Passenger present (Q), Sunglasses (W), Driver talking (R), Non-participant driving (O)</td></tr>
+  <tr><td>Clip flags</td><td>Cameras swapped, View obstructed, Video corrupt / frozen, On-screen time disagrees, Vehicle parked / not driving</td></tr>
+</table>
+<p>Hotkeys must be one letter or digit, must be unique, and cannot use the keys reserved for playback and tools (J, K, L, H, M, N, C, V, I, Y).</p>
+
+<h3>5.5 Project settings and blind mode</h3>
+<p>The <b>Settings</b> tab holds the name, description, guidelines, members, <b>Blind mode</b>, the <b>event match tolerance</b>
+used by the agreement report (default ±1 s), and <b>Archived</b> (hides the project from the active list without deleting anything).</p>
+<figure><img src="img/06-settings.jpg" alt="Settings tab"><figcaption>Figure 8 — Project settings.</figcaption></figure>
+<div class="note"><b>Blind mode</b>When on, annotators see a neutral alias (e.g. <code>R-0001</code>) and the date instead of participant IDs, device names or trip IDs —
+on screen, in the API and in live sessions. Administrators still see the real references so they can manage the data.</div>
+
+<!-- ============================== 6 ANNOTATE ============================== -->
+<h2 id="annotate">6. Annotators: labelling a recording</h2>
+
+<h3>6.1 Your task list</h3>
+<p>Open a project to see your tasks. <b>▶ Start next task</b> opens the highest-priority task that is waiting for you, so you rarely need
+to choose by hand. The status filters along the top show how many tasks you have in each state.</p>
+<figure><img src="img/09-tasks-annotator.jpg" alt="Annotator task list"><figcaption>Figure 9 — An annotator's task list. Only the alias and date are shown (blind mode).</figcaption></figure>
+
+<h3>6.2 The workspace</h3>
+<figure><img src="img/10-workspace.jpg" alt="Workspace"><figcaption>Figure 10 — The annotation workspace.</figcaption></figure>
+<table>
+  <tr><th style="width:22%">Area</th><th>What it does</th></tr>
+  <tr><td>Top strip</td><td>Task status, recording type, date, case, schema version; <b>Saved</b> indicator; undo / redo; <b>Live session</b>; <b>Shortcuts</b>; <b>Submit for review</b>.</td></tr>
+  <tr><td>Left palette</td><td>All labels of the schema with their camera and hotkey. Click a label or press its key. <i>Events</i> drop at the playhead, <i>segments</i> start/stop, <i>clip flags</i> apply to the current clip.</td></tr>
+  <tr><td>Players</td><td>Road and driver cameras, always in sync. Layout buttons switch between side-by-side, picture-in-picture and single view; <b>⇄</b> swaps which camera is main.</td></tr>
+  <tr><td>Transport</td><td>Start, frame back, play, frame forward, end, playback speed, the recording time, the position inside the current clip and the wall-clock time.</td></tr>
+  <tr><td>Timeline</td><td>Clips appear as blue islands; hatched areas are gaps with no video. One row per label used. The yellow line is the playhead.</td></tr>
+  <tr><td>Right panel</td><td>Tabs: <b>Labels</b> (editor and list), <b>Trip</b> (telemetry), <b>Comments</b>, <b>Live</b> and <b>Guide</b>.</td></tr>
+</table>
+
+<h3>6.3 Playing video</h3>
+<p>A recording covers the whole trip, but video exists only inside the clips. When playback reaches a gap it jumps to the next clip.
+Use <kbd>[</kbd> / <kbd>]</kbd> to move between clips, <kbd>←</kbd> / <kbd>→</kbd> to step one frame (the cameras record at 15 frames per second),
+and <kbd>Shift</kbd>+<kbd>←</kbd>/<kbd>→</kbd> to step one second. <kbd>L</kbd> plays and, pressed again, speeds up to 2× and 4×; <kbd>J</kbd> slows down or jumps back 5 s.</p>
+<figure><img src="img/11-timeline.jpg" alt="Timeline"><figcaption>Figure 11 — Transport bar and timeline: two clips with gaps, labels in rows, playhead in yellow.
+Scroll the mouse wheel over the timeline to zoom, Shift + wheel to pan, and drag a label to move it.</figcaption></figure>
+<div class="note"><b>First play of a clip can take a while</b>The source files are converted to a browser-friendly format the first time anyone opens them.
+After that the clip opens instantly for everybody.</div>
+
+<h3>6.4 Events, segments and clip flags</h3>
+<div class="two">
+<div>
+<h4>Event (an instant)</h4>
+<ol class="steps"><li>Move the playhead to the right moment (pause and step frames).</li><li>Press the event's hotkey, e.g. <kbd>S</kbd> for Stop sign.</li><li>Fill in required attributes (marked <b>*</b> and outlined in red).</li></ol>
+<h4>Segment (a period)</h4>
+<ol class="steps"><li>At the start, press the segment hotkey (e.g. <kbd>3</kbd> Residential).</li><li>Play or step to the end and press it again. You can also hold the key down while playing.</li><li><kbd>Esc</kbd> cancels an open segment.</li></ol>
+<h4>Clip flag</h4>
+<p>Click the flag in the <b>Clip flags</b> section at the bottom of the palette. It applies to the whole clip under the playhead. Use flags instead of skipping bad footage — they are valuable data.</p>
+</div>
+<figure style="margin-top:0"><img src="img/12b-label-editor.jpg" alt="Label editor"><figcaption>Figure 12 — A new Stop sign event: the required <i>Compliance</i> attribute must be filled in before the task can be submitted.</figcaption></figure>
+</div>
+
+<h3>6.5 Editing, certainty and history</h3>
+<ul>
+  <li>Click a label on the timeline or in the list (or press <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd>) to select it. The editor shows its type, camera, time, attributes and note.</li>
+  <li>Use <b>⤓</b> next to the time to move the label to the current playhead, or drag it on the timeline.</li>
+  <li><b>Certainty</b>: press <kbd>U</kbd> to switch between <i>Sure</i> and <i>Unsure</i>. Mark a label unsure whenever the view is blocked or you are guessing; unsure labels are reported separately in the agreement statistics.</li>
+  <li><b>History</b> shows every revision of the label: who changed what, and when.</li>
+  <li><b>Delete</b> (<kbd>Del</kbd>) hides the label; it stays in the history and can be restored.</li>
+</ul>
+
+<h3>6.6 Trip context</h3>
+<p>The <b>Trip</b> tab shows what the telemetry says about this recording: start and end time, duration, how much video exists,
+distance, average speed, and the location / engine / motion status. A small map shows the straight line between the start and end point.
+The <b>Sensor summary</b> lists engine and motion statistics with their units as recorded.</p>
+<figure><img src="img/13-trip-panel.jpg" alt="Trip tab"><figcaption>Figure 13 — The Trip tab. "Not observed on this trip" means the signal was missing, not that its value was zero.</figcaption></figure>
+<div class="warn"><b>Only trip summaries exist</b>The source data has one summary row per trip — there is no second-by-second GPS track or speed trace.
+Do not try to read speed from the summary; use the video (the burned-in overlay) if a guideline asks for it.</div>
+
+<h3>6.7 Comments and guidelines</h3>
+<p>Press <kbd>C</kbd> to write a comment anchored to the current time (<kbd>Ctrl</kbd>+<kbd>Enter</kbd> to post). Clicking a comment's time jumps there.
+Use comments to ask the reviewer about a difficult moment or to explain a decision. Reviewers can resolve comments once answered.
+The <b>Guide</b> tab shows the project guidelines and the description of every label.</p>
+<div class="two">
+<figure><img src="img/14-comments.jpg" alt="Comments"><figcaption>Figure 14 — Time-anchored comments.</figcaption></figure>
+<figure><img src="img/15-guide.jpg" alt="Guide tab"><figcaption>Figure 15 — Guidelines and label descriptions.</figcaption></figure>
+</div>
+
+<h3>6.8 Saving, offline work and undo</h3>
+<p>There is no Save button: every change is saved automatically and the indicator shows <b>Saved</b>. If the network drops, changes are queued
+in the browser and the indicator turns to <b>Offline</b>; keep working, and press <b>Retry</b> (or simply wait) when the connection is back.
+<kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> redoes your last changes.</p>
+<figure><img src="img/17-offline.jpg" alt="Offline indicator"><figcaption>Figure 16 — Working through a network interruption: the change is queued and saved when the server is reachable again.</figcaption></figure>
+<div class="warn"><b>Do not close the tab while it says "Offline"</b>Queued changes live in that browser tab until they are saved.</div>
+
+<h3>6.9 Submitting</h3>
+<p>When you have labelled the whole recording press <b>Submit for review</b>. If something is missing (e.g. a required attribute or an open segment),
+the application lists the problems and lets you jump to each one. After submitting, the task becomes read-only for you until a reviewer
+accepts it or sends it back.</p>
+
+<!-- ============================== 7 REVIEW ============================== -->
+<h2 id="review">7. Reviewers: checking and accepting work</h2>
+<ol class="steps">
+  <li>Open the project's <b>Tasks</b> tab and filter by <b>submitted</b>.</li>
+  <li>Open a task. You see the annotator's labels, comments and the trip context. The video and timeline work exactly as for annotators.</li>
+  <li>Leave time-anchored comments (<kbd>C</kbd>) on any moment that needs a change.</li>
+  <li>Press <b>Accept</b> or <b>Reject</b> in the top strip and add an overall comment. A rejected task goes back to the annotator with your comments;
+      an accepted task becomes part of the dataset export.</li>
+  <li>An administrator can <b>Reopen</b> an accepted task to move it back into work if a problem is found later.</li>
+</ol>
+<figure><img src="img/19-review-accept.jpg" alt="Accept dialog"><figcaption>Figure 17 — Accepting a submitted task with a comment.</figcaption></figure>
+
+<!-- ============================== 8 LIVE ============================== -->
+<h2 id="live">8. Live review sessions</h2>
+<p>A live session lets several people look at the same task at the same time — useful for training, calibration and difficult cases.</p>
+<ul>
+  <li>Press <b>Live session</b> in the task. The first person in is the <b>host</b>; others who open the same task and press Live session join the room.</li>
+  <li>With <b>Follow host</b> ticked, your player follows the host's play, pause and seek exactly. Untick it to look around on your own; <b>Take host</b> hands control to you.</li>
+  <li><b>In the room</b> shows who is present and where their playhead is; click a time to jump there.</li>
+  <li>Labels added by anyone appear for everyone immediately.</li>
+  <li><b>Chat</b> messages can carry the current time so others can jump to it.</li>
+  <li><b>Join voice</b> starts an optional audio call directly between browsers (your browser will ask for microphone permission).</li>
+</ul>
+<figure><img src="img/18-live-session.jpg" alt="Live session"><figcaption>Figure 18 — A reviewer following an annotator's session, with presence and chat.</figcaption></figure>
+<div class="warn"><b>Voice and privacy</b>Voice is not recorded by the application. Do not join from a public place where others can see the footage on your screen.</div>
+
+<!-- ============================== 9 QUALITY ============================== -->
+<h2 id="quality">9. Progress, agreement and export</h2>
+<h3>Progress</h3>
+<p>The <b>Progress</b> tab shows totals (tasks, accepted, awaiting review, labels, share marked unsure, overlap pairs), a per-annotator table (tasks, submitted, accepted, rejected, labels, hours, labels per hour) and how often each label is used. The coloured bar at the top right of every
+project page gives the same overview at a glance.</p>
+<figure><img src="img/20-progress.jpg" alt="Progress tab"><figcaption>Figure 19 — Project progress per annotator.</figcaption></figure>
+
+<h3>Agreement</h3>
+<p>For recordings labelled by two people (overlap tasks), the <b>Agreement</b> tab compares the two label sets:</p>
+<ul>
+  <li><b>Events</b> are matched one-to-one when they have the same label and lie within the project's tolerance (default ±1 s). The score is <b>F1</b> (1.00 = identical).</li>
+  <li><b>Segments</b> are compared second by second using <b>Cohen's κ</b> (1.00 = perfect agreement, 0 = no better than chance), plus overlap (IoU).</li>
+  <li>Labels marked <b>unsure</b> are left out of the scores and counted separately (column <i>Unsure A/B</i>).</li>
+</ul>
+<figure><img src="img/21-agreement.jpg" alt="Agreement tab"><figcaption>Figure 20 — Agreement on the demo data. <i>glance_away</i> scores 0.00 because the second annotator marked it unsure;
+<i>vru</i> scores 0.00 because only one annotator labelled it. Low scores point to labels whose guidelines need clarifying.</figcaption></figure>
+
+<h3>Export</h3>
+<p>The <b>Export</b> tab downloads a ZIP with:</p>
+<ul>
+  <li><code>annotations.jsonl</code> — one label per line (label, kind, camera, times, certainty, attributes, annotator, task, recording);</li>
+  <li><code>manifest.json</code> — tool version, schema versions, recording IDs and the time base;</li>
+  <li><code>schemas.json</code> — the label schemas used.</li>
+</ul>
+<p>Times are seconds on the OpenDriveDB recording timeline; <code>clip_id</code> + <code>clip_t_s</code> locate each label inside its source clip.
+Keep <b>Accepted tasks only</b> ticked for a dataset release.</p>
+<figure><img src="img/22-export.jpg" alt="Export tab"><figcaption>Figure 21 — Exporting accepted annotations.</figcaption></figure>
+<div class="danger"><b>Exports are research data</b>An export contains recording references and times. Store it only where the study's data plan allows, never in a public repository.</div>
+
+<!-- ============================== 10 KEYS ============================== -->
+<h2 id="keys">10. Keyboard shortcuts</h2>
+<p>Press <kbd>H</kbd> or <kbd>?</kbd> in any task to show this list. Shortcuts are ignored while you are typing in a text field.</p>
+<div class="two">
+<table>
+  <tr><th>Key</th><th>Action</th></tr>
+  <tr><td><kbd>Space</kbd></td><td>Play / pause</td></tr>
+  <tr><td><kbd>K</kbd></td><td>Pause (rate back to 1×)</td></tr>
+  <tr><td><kbd>L</kbd></td><td>Play; press again for 2× / 4×</td></tr>
+  <tr><td><kbd>J</kbd></td><td>Slow down, or back 5 s</td></tr>
+  <tr><td><kbd>←</kbd> <kbd>→</kbd> or <kbd>,</kbd> <kbd>.</kbd></td><td>One frame back / forward</td></tr>
+  <tr><td><kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd></td><td>One second back / forward</td></tr>
+  <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>Previous / next clip</td></tr>
+  <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>Start / end of recording</td></tr>
+  <tr><td><kbd>V</kbd></td><td>Cycle video layout</td></tr>
+  <tr><td><kbd>I</kbd></td><td>Swap main camera</td></tr>
+</table>
+<table>
+  <tr><th>Key</th><th>Action</th></tr>
+  <tr><td>Event hotkey</td><td>Drop event at playhead</td></tr>
+  <tr><td>Segment hotkey</td><td>Start / end segment (or hold)</td></tr>
+  <tr><td><kbd>U</kbd></td><td>Sure / unsure on selection</td></tr>
+  <tr><td><kbd>Del</kbd></td><td>Delete selection</td></tr>
+  <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Next / previous label</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Undo</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Redo</td></tr>
+  <tr><td><kbd>C</kbd></td><td>Comment at playhead</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Cancel open segment / deselect</td></tr>
+  <tr><td><kbd>H</kbd> or <kbd>?</kbd></td><td>Show shortcuts</td></tr>
+</table>
+</div>
+<figure><img src="img/16-shortcuts.jpg" alt="Shortcut overlay"><figcaption>Figure 22 — The in-app shortcut overlay also lists the project's label hotkeys.</figcaption></figure>
+
+<!-- ============================== 11 TROUBLE ============================== -->
+<h2 id="trouble">11. Troubleshooting</h2>
+<table>
+  <tr><th style="width:32%">What you see</th><th>What to do</th></tr>
+  <tr><td>Video stays black or shows a spinner for a long time</td><td>The clip is being prepared the first time it is opened (up to about a minute per clip on a network share). Wait, or move to another clip and come back.</td></tr>
+  <tr><td>"OpenDriveDB disconnected" (red dot)</td><td>The data service is not reachable. Your labels still save; video and recording lists will return when the service is back. Tell your administrator.</td></tr>
+  <tr><td>Video stops working after a long break</td><td>Video links expire. Reload the page; new links are issued automatically.</td></tr>
+  <tr><td>"Offline" in the top strip</td><td>Your changes are queued. Check your network, then press Retry. Do not close the tab.</td></tr>
+  <tr><td>You are sent back to the sign-in page</td><td>Your session expired (default 12 h). Sign in again; saved work is not lost.</td></tr>
+  <tr><td>"Read-only" banner</td><td>The task is submitted/accepted, assigned to someone else, or you are a reviewer viewing it. You can still comment and join live sessions.</td></tr>
+  <tr><td>Submit lists problems</td><td>Click each problem to jump to it; usually a required attribute is empty or a segment is still open.</td></tr>
+  <tr><td>A hotkey does nothing</td><td>Click on the video area first (keys are ignored while a text field has focus), or check the key in the Label schema tab.</td></tr>
+  <tr><td>Road footage appears in the driver slot</td><td>Use the <i>Cameras swapped</i> clip flag. Do not relabel the cameras yourself.</td></tr>
+</table>
+
+<!-- ============================== 12 IT ============================== -->
+<h2 id="it">Appendix: installation and secure operation</h2>
+<p>This appendix is for the person who runs the service. Full details are in the repository <code>README.md</code> and <code>SECURITY.md</code>.</p>
+<h3>Components</h3>
+<table>
+  <tr><th>Component</th><th>Default address</th><th>Purpose</th></tr>
+  <tr><td>OpenDriveDB API</td><td><code>127.0.0.1:8100</code></td><td>Recordings, telemetry summaries, signed video links (separate project).</td></tr>
+  <tr><td>OpenDriveAnnotate server</td><td><code>127.0.0.1:8200</code></td><td>Users, projects, tasks, labels, live sessions; also serves the built web app.</td></tr>
+</table>
+<h3>Start-up</h3>
+<pre># one-time: OpenDriveDB grants the annotation service read access to video
+opendrivedb access grant annotate-service --scope media:view --hours 720
+
+# annotation server (configuration in server/.env, never committed)
+cd server
+opendriveannotate user add &lt;admin-name&gt; --role admin      # prompts for a password
+opendriveannotate check                                     # verifies the OpenDriveDB connection
+opendriveannotate serve</pre>
+<h3>Configuration (<code>server/.env</code>)</h3>
+<table>
+  <tr><th>Setting</th><th>Meaning</th></tr>
+  <tr><td><code>ODA_DATA_DIR</code></td><td>Where the database and logs are stored. Must be outside the Git repository and on approved storage.</td></tr>
+  <tr><td><code>ODA_DB_API_URL</code></td><td>Address of the OpenDriveDB API.</td></tr>
+  <tr><td><code>ODA_DB_API_TOKEN</code></td><td>Service token issued by OpenDriveDB. Secret.</td></tr>
+  <tr><td><code>ODA_DATABASE_URL</code></td><td>Optional PostgreSQL URL (SQLite in <code>ODA_DATA_DIR</code> otherwise).</td></tr>
+  <tr><td><code>ODA_WEB_DIST</code></td><td>Serve the built web app from the API port (single-port deployment).</td></tr>
+  <tr><td><code>ODA_TOKEN_TTL_HOURS</code></td><td>Sign-in session lifetime (default 12).</td></tr>
+  <tr><td><code>ODA_CORS_ORIGINS</code></td><td>Browser origins allowed to call the API.</td></tr>
+</table>
+<h3>Security checklist</h3>
+<ul>
+  <li>Generate every secret yourself, e.g. <code>python -c "import secrets; print(secrets.token_urlsafe(32))"</code>. There are no built-in defaults.</li>
+  <li><code>.env</code> files, databases, exports and video are excluded by <code>.gitignore</code>. Check <code>git status</code> before every commit anyway.</li>
+  <li>The servers listen on <code>127.0.0.1</code> only. Before team members connect from other computers, put an HTTPS reverse proxy in front (and keep the OpenDriveDB API internal).</li>
+  <li>Give the service token only the <code>media:view</code> scope and an expiry; renew it rather than issuing a permanent one.</li>
+  <li>Passwords are stored as salted PBKDF2 hashes; sign-in tokens are stored hashed and expire.</li>
+  <li>Disable accounts promptly when people leave the project.</li>
+  <li>Back up <code>ODA_DATA_DIR</code> (or the PostgreSQL database) to approved storage; it contains the labels and their full history.</li>
+  <li>Documentation screenshots must be taken on the synthetic dataset only (<code>OpenDriveDB/scripts/make_synthetic_dataset.py</code>).</li>
+</ul>
+
+</body>
+</html>

@@ -16,6 +16,9 @@ What it offers (and why each feature exists: [docs/FEATURES.md](docs/FEATURES.md
 * Live review sessions: shared clock, follow-host, presence, chat, optional WebRTC voice
 * Export: zip with `annotations.jsonl`, `manifest.json`, `schemas.json` (accepted-only by default)
 
+**User guide (PDF, with screenshots):** [docs/user-guide/OpenDriveAnnotate-User-Guide.pdf](docs/user-guide/OpenDriveAnnotate-User-Guide.pdf)
+(source: [user-guide.html](docs/user-guide/user-guide.html); all screenshots use the synthetic dataset). Security rules: [SECURITY.md](SECURITY.md).
+
 ## Layout
 
 ```text
